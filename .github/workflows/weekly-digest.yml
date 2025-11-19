@@ -1,0 +1,74 @@
+name: Daily Digest (3x)
+
+on:
+  schedule:
+    # Morning: 6am CST (12:00 UTC)
+    - cron: '0 12 * * *'
+    # Afternoon: 12pm CST (18:00 UTC)
+    - cron: '0 18 * * *'
+    # Evening: 7pm CST (01:00 UTC next day)
+    - cron: '0 1 * * *'
+  workflow_dispatch:  # Allows manual triggering from GitHub Actions tab
+
+jobs:
+  generate-and-send-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch RSS content
+        run: python3 src/fetch_content.py
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+
+      - name: Fetch podcast transcripts
+        run: python3 src/fetch_podcast_transcripts.py
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+        continue-on-error: true  # Don't fail if some transcripts are unavailable
+
+      - name: Generate AI-curated digest
+        run: python3 src/ai_curate_digest_3x.py
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+          FEEDBACK_API_URL: ${{ secrets.FEEDBACK_API_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Send digest via email
+        run: python3 src/send_email.py output/digest_*.html
+        env:
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+          SMTP_SERVER: smtp.gmail.com
+          SMTP_PORT: 587
+
+      - name: Upload digest artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: digest-html
+          path: output/digest_*.html
+          retention-days: 30
+
+      - name: Upload raw content artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-content
+          path: data/raw_content/*.json
+          retention-days: 7

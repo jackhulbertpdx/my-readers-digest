@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack of All Trades - Weekly Digest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header .sparkle {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header .date {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category:last-child {
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .snippet {
+            margin-bottom: 35px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .snippet:last-child {
+            margin-bottom: 0;
+        }
+
+        .snippet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .snippet-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+
+        .feedback-buttons {
+            display: flex;
+            gap: 8px;
+            margin-left: 15px;
+        }
+
+        .feedback-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+
+        .feedback-btn:hover {
+            transform: scale(1.1);
+            border-color: #cbd5e0;
+        }
+
+        .feedback-btn.active {
+            background-color: #f0f9ff;
+            border-color: #667eea;
+        }
+
+        .feedback-btn.thumbs-up.active {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+
+        .feedback-btn.thumbs-down.active {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .feedback-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .snippet-section {
+            margin-bottom: 12px;
+        }
+
+        .snippet-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .snippet-text {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .conversation-starter {
+            background-color: #fff;
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-style: italic;
+            color: #555;
+            border-left: 3px solid #ffc107;
+        }
+
+        .source {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .source a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .source a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 30px 0;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-section {
+            margin-bottom: 10px;
+        }
+
+        .footer-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer strong {
+            color: #4a5568;
+        }
+
+        .limited-content {
+            padding: 20px;
+            background-color: #fff3cd;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+            font-style: italic;
+        }
+
+        .feedback-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .feedback-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .category-title {
+                font-size: 20px;
+            }
+
+            .snippet {
+                padding: 15px;
+            }
+
+            .snippet-header {
+                flex-direction: column;
+            }
+
+            .feedback-buttons {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .snippet-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="sparkle">✨</div>
+            <h1>Jack of All Trades</h1>
+            <p class="date">{{ date }}</p>
+            <p class="subtitle">Your weekly read to be interesting</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            {% for category in categories %}
+            <div class="category">
+                <h2 class="category-title">{{ category.title }}</h2>
+
+                {% if category.snippets %}
+                    {% for snippet in category.snippets %}
+                    <div class="snippet" data-snippet-id="{{ snippet.id }}">
+                        <div class="snippet-header">
+                            <h3 class="snippet-title">{{ loop.index }}. {{ snippet.title }}</h3>
+                            <div class="feedback-buttons">
+                                <a
+                                    href="{{ feedback_api_url }}/feedback?newsletter_id={{ newsletter_id }}&snippet_id={{ snippet.id }}&event_type=thumbs_up&source_name={{ snippet.source_name | urlencode }}&topic={{ category.title | urlencode }}"
+                                    class="feedback-btn thumbs-up"
+                                    target="_blank"
+                                    aria-label="Thumbs up"
+                                    style="text-decoration: none;"
+                                >
+                                    👍
+                                </a>
+                                <a
+                                    href="{{ feedback_api_url }}/feedback?newsletter_id={{ newsletter_id }}&snippet_id={{ snippet.id }}&event_type=thumbs_down&source_name={{ snippet.source_name | urlencode }}&topic={{ category.title | urlencode }}"
+                                    class="feedback-btn thumbs-down"
+                                    target="_blank"
+                                    aria-label="Thumbs down"
+                                    style="text-decoration: none;"
+                                >
+                                    👎
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">The Story:</div>
+                            <div class="snippet-text">{{ snippet.story }}</div>
+                        </div>
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">Why It Matters:</div>
+                            <div class="snippet-text">{{ snippet.why_it_matters }}</div>
+                        </div>
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">Conversation Starter:</div>
+                            <div class="conversation-starter">"{{ snippet.conversation_starter }}"</div>
+                        </div>
+
+                        <div class="source">
+                            <strong>Source:</strong> <a href="{{ snippet.source_url }}" target="_blank">{{ snippet.source_name }}</a>
+                        </div>
+                    </div>
+
+                    {% if not loop.last %}
+                    <hr class="divider">
+                    {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="limited-content">
+                        [Limited content for this category this week]
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-section">
+                <strong>Read time:</strong> ~3 minutes
+            </div>
+            <div class="footer-section">
+                <strong>Powered by:</strong> Your curated sources
+            </div>
+            <div class="footer-section" style="margin-top: 15px; font-style: italic;">
+                Want to dig deeper on any of these? All links are included above.
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="feedbackToast" class="feedback-toast"></div>
+
+    <!-- JavaScript for Feedback -->
+    <script>
+        const API_URL = '{{ feedback_api_url }}' || 'http://localhost:5000';
+
+        function showToast(message) {
+            const toast = document.getElementById('feedbackToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function sendFeedback(newsletterId, snippetId, eventType, sourceName, topic) {
+            const button = event.target;
+            const buttons = button.parentElement.querySelectorAll('.feedback-btn');
+
+            // Disable all buttons to prevent double-clicks
+            buttons.forEach(btn => btn.disabled = true);
+
+            try {
+                const response = await fetch(`${API_URL}/feedback`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        newsletter_id: newsletterId,
+                        snippet_id: snippetId,
+                        event_type: eventType,
+                        source_name: sourceName,
+                        topic: topic
+                    })
+                });
+
+                if (response.ok) {
+                    // Mark button as active
+                    button.classList.add('active');
+
+                    // Show success message
+                    const emoji = eventType === 'thumbs_up' ? '👍' : '👎';
+                    showToast(`${emoji} Feedback recorded! Thanks for helping improve your digest.`);
+                } else {
+                    showToast('❌ Failed to record feedback. Please try again.');
+                    buttons.forEach(btn => btn.disabled = false);
+                }
+            } catch (error) {
+                console.error('Error sending feedback:', error);
+                showToast('❌ Error: Could not connect to feedback server.');
+                buttons.forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // Load saved feedback state from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const newsletterId = '{{ newsletter_id }}';
+            const savedFeedback = JSON.parse(localStorage.getItem(`feedback_${newsletterId}`) || '{}');
+
+            Object.keys(savedFeedback).forEach(snippetId => {
+                const snippet = document.querySelector(`[data-snippet-id="${snippetId}"]`);
+                if (snippet) {
+                    const eventType = savedFeedback[snippetId];
+                    const button = snippet.querySelector(`.feedback-btn.${eventType.replace('_', '-')}`);
+                    if (button) {
+                        button.classList.add('active');
+                        const buttons = button.parentElement.querySelectorAll('.feedback-btn');
+                        buttons.forEach(btn => btn.disabled = true);
+                    }
+                }
+            });
+        });
+
+        // Save feedback state to localStorage
+        function saveFeedbackState(snippetId, eventType) {
+            const newsletterId = '{{ newsletter_id }}';
+            const savedFeedback = JSON.parse(localStorage.getItem(`feedback_${newsletterId}`) || '{}');
+            savedFeedback[snippetId] = eventType;
+            localStorage.setItem(`feedback_${newsletterId}`, JSON.stringify(savedFeedback));
+        }
+
+        // Override sendFeedback to save state
+        const originalSendFeedback = sendFeedback;
+        sendFeedback = async function(...args) {
+            const result = await originalSendFeedback(...args);
+            const [_, snippetId, eventType] = args;
+            saveFeedbackState(snippetId, eventType);
+            return result;
+        };
+    </script>
+</body>
+</html>

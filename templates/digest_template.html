@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Readers Digest - Weekly Newsletter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #3a3226;
+            background-color: #f9f6f1;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(89, 73, 56, 0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #9d7c5a 0%, #6b5849 100%);
+            color: #fff8f0;
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 3px solid #c4a57b;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+
+        .header .sparkle {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .header .date {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 15px;
+            opacity: 0.85;
+            font-family: Georgia, serif;
+        }
+
+        .content {
+            padding: 45px 40px;
+        }
+
+        .category {
+            margin-bottom: 60px;
+        }
+
+        .category:last-child {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #9d7c5a;
+            margin-bottom: 30px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #c4a57b;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            letter-spacing: 0.5px;
+        }
+
+        .snippet {
+            margin-bottom: 45px;
+            padding: 28px;
+            background-color: #fdfbf7;
+            border-radius: 3px;
+            border-left: 5px solid #c4a57b;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(157, 124, 90, 0.06);
+        }
+
+        .snippet:last-child {
+            margin-bottom: 0;
+        }
+
+        .snippet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .snippet-title {
+            font-size: 21px;
+            font-weight: 600;
+            color: #3a3226;
+            flex: 1;
+            line-height: 1.4;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+
+        .feedback-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: 18px;
+            flex-shrink: 0;
+        }
+
+        .feedback-btn {
+            background: #f9f6f1;
+            border: 2px solid #d4c4b0;
+            border-radius: 4px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            text-decoration: none;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            border-color: #9d7c5a;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(157, 124, 90, 0.15);
+        }
+
+        .feedback-btn.active {
+            background-color: #f0e7d8;
+            border-color: #9d7c5a;
+        }
+
+        .feedback-btn.thumbs-up.active {
+            background-color: #e8f4e8;
+            border-color: #6b9e6b;
+        }
+
+        .feedback-btn.thumbs-down.active {
+            background-color: #f4e8e8;
+            border-color: #c87c7c;
+        }
+
+        .snippet-section {
+            margin-bottom: 18px;
+        }
+
+        .snippet-section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .snippet-label {
+            font-weight: 600;
+            color: #9d7c5a;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .snippet-text {
+            color: #4a443a;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .snippet-text p {
+            margin-bottom: 12px;
+        }
+
+        .snippet-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .key-quote {
+            background: linear-gradient(135deg, #f9f6f1 0%, #f0e7d8 100%);
+            padding: 18px 22px;
+            border-radius: 4px;
+            border-left: 4px solid #c4a57b;
+            font-style: italic;
+            color: #3a3226;
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 18px 0;
+            box-shadow: 0 2px 6px rgba(157, 124, 90, 0.08);
+        }
+
+        .key-quote:before {
+            content: "\201C";
+            font-size: 32px;
+            color: #c4a57b;
+            margin-right: 6px;
+            font-family: Georgia, serif;
+            line-height: 0;
+            vertical-align: -8px;
+        }
+
+        .conversation-starter {
+            background-color: #fff8f0;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-style: italic;
+            color: #5a5244;
+            border-left: 3px solid #d4a574;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .source {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #e8e0d4;
+            font-size: 14px;
+            color: #7a6f5d;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .source a {
+            color: #9d7c5a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .source a:hover {
+            border-bottom-color: #9d7c5a;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4c4b0, transparent);
+            margin: 40px 0;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f9f6f1 100%);
+            padding: 35px;
+            text-align: center;
+            font-size: 14px;
+            color: #7a6f5d;
+            border-top: 2px solid #e8e0d4;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .footer-section {
+            margin-bottom: 12px;
+        }
+
+        .footer-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer strong {
+            color: #5a5244;
+        }
+
+        .limited-content {
+            padding: 24px;
+            background-color: #fff8ea;
+            border-radius: 4px;
+            border-left: 4px solid #d4a574;
+            color: #8b6f47;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 35px 25px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .content {
+                padding: 35px 25px;
+            }
+
+            .category-title {
+                font-size: 22px;
+            }
+
+            .snippet {
+                padding: 20px;
+            }
+
+            .snippet-header {
+                flex-direction: column;
+            }
+
+            .feedback-buttons {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+
+            .snippet-title {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="sparkle">✨</div>
+            <h1>My Readers Digest</h1>
+            <p class="date">{{ date }}</p>
+            <p class="subtitle">Your weekly digest of the interesting, the esoteric, and the conversation-worthy</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            {% for category in categories %}
+            <div class="category">
+                <h2 class="category-title">{{ category.title }}</h2>
+
+                {% if category.snippets %}
+                    {% for snippet in category.snippets %}
+                    <div class="snippet" data-snippet-id="{{ snippet.id }}">
+                        <div class="snippet-header">
+                            <h3 class="snippet-title">{{ loop.index }}. {{ snippet.title }}</h3>
+                            <div class="feedback-buttons">
+                                <a
+                                    href="{{ feedback_api_url }}/feedback?newsletter_id={{ newsletter_id }}&snippet_id={{ snippet.id }}&event_type=thumbs_up&source_name={{ snippet.source_name | urlencode }}&source_url={{ snippet.source_url | urlencode }}&snippet_title={{ snippet.title | urlencode }}&topic={{ category.title | urlencode }}"
+                                    class="feedback-btn thumbs-up"
+                                    target="_blank"
+                                    aria-label="Thumbs up"
+                                >
+                                    👍
+                                </a>
+                                <a
+                                    href="{{ feedback_api_url }}/feedback?newsletter_id={{ newsletter_id }}&snippet_id={{ snippet.id }}&event_type=thumbs_down&source_name={{ snippet.source_name | urlencode }}&source_url={{ snippet.source_url | urlencode }}&snippet_title={{ snippet.title | urlencode }}&topic={{ category.title | urlencode }}"
+                                    class="feedback-btn thumbs-down"
+                                    target="_blank"
+                                    aria-label="Thumbs down"
+                                >
+                                    👎
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">The Story</div>
+                            <div class="snippet-text">{{ snippet.story }}</div>
+                        </div>
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">Why You Care</div>
+                            <div class="snippet-text">{{ snippet.why_you_care or snippet.why_jack_cares or snippet.why_it_matters }}</div>
+                        </div>
+
+                        {% if snippet.key_quote %}
+                        <div class="key-quote">
+                            {{ snippet.key_quote }}
+                        </div>
+                        {% endif %}
+
+                        <div class="snippet-section">
+                            <div class="snippet-label">Conversation Starter</div>
+                            <div class="conversation-starter">"{{ snippet.conversation_starter }}"</div>
+                        </div>
+
+                        <div class="source">
+                            <strong>Source:</strong> <a href="{{ snippet.source_url }}" target="_blank">{{ snippet.source_name }}{% if snippet.author %} – {{ snippet.author }}{% endif %}</a>
+                        </div>
+                    </div>
+
+                    {% if not loop.last %}
+                    <hr class="divider">
+                    {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="limited-content">
+                        [Limited content for this category this week]
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-section">
+                <strong>Read time:</strong> ~8 minutes
+            </div>
+            <div class="footer-section">
+                <strong>Next digest:</strong> Next Monday
+            </div>
+            <div class="footer-section" style="margin-top: 18px; font-style: italic;">
+                Each item has a 👍/👎 – your feedback shapes future editions
+            </div>
+        </div>
+    </div>
+</body>
+</html>
